@@ -7,6 +7,9 @@
     margin-top: 10px;
     background-color: #111A33;
     color: #00F5FF;
+    font-size: 4rem;
+    font-weight: 600;
+    text-align: right;
 }
 
 .calculator {
@@ -43,9 +46,12 @@ button:hover {
     color: #0B1020;
 
 }
-button:active {
+button:active,
+button.keyboard-active {
     background-color: #FF00E6;
     color: white;
+    transform: scale(0.96);
+    transition: transform 0.05s ease;
 }
 .row1{
     margin-top: 10px;
