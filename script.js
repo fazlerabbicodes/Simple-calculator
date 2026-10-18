@@ -6,12 +6,23 @@ let previousInput = null;
 let operator = null;
 let shouldResetDisplay = false;
 
-// Refresh the UI screen
+// Update screen text and auto-scale font size
 function updateDisplay() {
     display.textContent = currentInput;
+
+    const length = currentInput.length;
+    if (length <= 7) {
+        display.style.fontSize = '4rem';
+    } else if (length <= 10) {
+        display.style.fontSize = '2.8rem';
+    } else if (length <= 14) {
+        display.style.fontSize = '2rem';
+    } else {
+        display.style.fontSize = '1.4rem';
+    }
 }
 
-// Perform calculations
+// Math calculation engine
 function calculate(a, b, op) {
     const num1 = parseFloat(a);
     const num2 = parseFloat(b);
@@ -32,13 +43,13 @@ function calculate(a, b, op) {
     }
 }
 
-// Clean floating-point artifacts (e.g., 0.1 + 0.2)
+// Strip floating-point math artifacts
 function formatResult(val) {
     if (typeof val === 'string') return val;
     return `${parseFloat(val.toFixed(8))}`;
 }
 
-// Number inputs (0-9)
+// Handle digits (0-9)
 function handleNumber(num) {
     if (currentInput === '0' || shouldResetDisplay) {
         currentInput = num;
@@ -48,7 +59,7 @@ function handleNumber(num) {
     }
 }
 
-// Decimal point input
+// Handle decimal point
 function handleDecimal() {
     if (shouldResetDisplay) {
         currentInput = '0.';
@@ -60,7 +71,7 @@ function handleDecimal() {
     }
 }
 
-// Operator inputs (+, -, *, /, ^)
+// Handle operator inputs (+, -, *, /, ^)
 function handleOperator(nextOperator) {
     const inputValue = currentInput;
 
@@ -76,7 +87,7 @@ function handleOperator(nextOperator) {
     operator = nextOperator;
 }
 
-// Equals (=) execution
+// Evaluate total (=)
 function handleEquals() {
     if (operator === null || shouldResetDisplay) return;
 
@@ -88,7 +99,7 @@ function handleEquals() {
     shouldResetDisplay = true;
 }
 
-// Clear all (AC)
+// All Clear (AC)
 function clearAll() {
     currentInput = '0';
     previousInput = null;
@@ -96,7 +107,7 @@ function clearAll() {
     shouldResetDisplay = false;
 }
 
-// Backspace / Clear single character (C)
+// Backspace / Single character clear (C)
 function clearEntry() {
     if (currentInput.length > 1 && currentInput !== 'Error') {
         currentInput = currentInput.slice(0, -1);
@@ -105,14 +116,15 @@ function clearEntry() {
     }
 }
 
-// Percentage conversion (%)
+// Clean percentage calculation (%)
 function handlePercentage() {
     if (currentInput !== 'Error') {
-        currentInput = `${parseFloat(currentInput) / 100}`;
+        const val = parseFloat(currentInput) / 100;
+        currentInput = formatResult(val);
     }
 }
 
-// Central input dispatcher
+// Main logic router
 function processInput(action) {
     if (!isNaN(action)) {
         handleNumber(action);
@@ -132,7 +144,7 @@ function processInput(action) {
     updateDisplay();
 }
 
-// Visual active feedback for keyboard presses
+// Flash visual button feedback on keyboard press
 function highlightButton(action) {
     const targetButton = Array.from(buttons).find(btn => {
         const text = btn.textContent.trim();
@@ -156,7 +168,7 @@ function highlightButton(action) {
 
 // --- Event Listeners ---
 
-// Mouse clicks
+// 1. Mouse Click Events
 buttons.forEach(button => {
     button.addEventListener('click', () => {
         if (button.querySelector('sup') || button.textContent.includes('X')) {
@@ -169,7 +181,7 @@ buttons.forEach(button => {
     });
 });
 
-// Keyboard presses
+// 2. Keyboard Keydown Events
 window.addEventListener('keydown', (e) => {
     const key = e.key;
 
@@ -201,5 +213,5 @@ window.addEventListener('keydown', (e) => {
     }
 });
 
-// Initialize display
+// Initial boot
 updateDisplay();
