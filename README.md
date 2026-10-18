@@ -21,7 +21,7 @@ To view this project locally:
 1. **Clone the repository:**
 
    ```
-   git clone https://github.com//calculator.git
+   https://github.com/fazlerabbicodes/Simple-calculator
    
    ```
 
