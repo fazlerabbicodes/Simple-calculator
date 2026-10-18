@@ -10,6 +10,11 @@ A sleek, retro-futuristic calculator built with vanilla HTML, CSS, and JavaScrip
 
 ---
 
+## 📸 Preview
+
+![Neon Cyberpunk Calculator](screenshots/calculator-preview.png)
+
+
 ## ✨ Features
 
 - **Core Math Operations:** Addition (`+`), subtraction (`-`), multiplication (`*`), and division (`/`) with division-by-zero safeguards.
