@@ -1,53 +1,32 @@
+# ⚡ Neon Cyberpunk Calculator Pro
 
-# ⚡ Neon Cyberpunk Calculator
-
-A sleek, retro-futuristic calculator built with vanilla HTML, CSS, and JavaScript. Engineered with full keyboard accessibility, dynamic auto-scaling font sizes, visual keypress animations, and edge-case math precision.
+A responsive scientific calculator built with vanilla HTML, CSS, and JavaScript. It includes keyboard controls, memory, and common scientific functions.
 
 ![Live Status](https://img.shields.io/badge/Status-Live-00F5FF?style=for-the-badge&logo=render)
 ![License](https://img.shields.io/badge/License-MIT-B026FF?style=for-the-badge)
 
-🌐 **Live Demo:** [Try the Calculator](https://fazlerabbicodes-simple-calculator.onrender.com/)
+🌐 **Live Demo:** [Try the Calculator Pro](https://fazlerabbicodes-simple-calculator.onrender.com/)
 
 ---
 
 ## 📸 Preview
 
-![Neon Cyberpunk Calculator](screenshots/calculator-preview.png)
-
-
-## ✨ Features
-
-- **Core Math Operations:** Addition (`+`), subtraction (`-`), multiplication (`*`), and division (`/`) with division-by-zero safeguards.
-- **Advanced Calculations:**
-  - Exponentiation (`X^n`) powered by JavaScript's native `Math.pow()`.
-  - Percentage calculations (`%`).
-- **Dynamic Auto-Scaling Font:** Display text automatically adjusts its font size as numbers grow, preventing horizontal clipping.
-- **Precision Floating-Point Engine:** Handles common JavaScript floating-point inaccuracies, such as `0.1 + 0.2`.
-- **Clear Controls:**
-  - `AC` (All Clear): Resets the calculator completely.
-  - `C` (Clear / Backspace): Removes the last entered character.
-- **Full Keyboard Support:** Perform calculations using intuitive keyboard shortcuts.
-- **Visual Button Feedback:** Buttons display an interactive neon glow when triggered by mouse clicks or keyboard input.
-- **Responsive Design:** A modern interface designed to work across different screen sizes.
-- **Zero Dependencies:** Built with vanilla HTML, CSS, and JavaScript. No frameworks, external libraries, or build tools required.
+![Neon Cyberpunk Calculator Pro](screenshots/calculator-preview.png)
 
 ---
 
-## ⌨️ Keyboard Shortcuts
+## ✨ Features
 
-| Key | Calculator Function |
-| :--- | :--- |
-| `0` – `9` | Enter numbers |
-| `.` | Enter a decimal point |
-| `+` | Addition |
-| `-` | Subtraction |
-| `*` | Multiplication |
-| `/` | Division |
-| `^` | Exponentiation |
-| `Enter` or `=` | Calculate the result |
-| `Backspace` | Remove the last character |
-| `Escape` | Clear the entire calculator |
-| `%` | Percentage |
+- **Scientific Functions:** Trigonometric functions (sin, cos, tan), logarithmic functions (log, ln), square root, pi, e, and power calculations
+- **Memory Operations:** Store, recall, add to, and clear memory values
+- **Dynamic Auto-Scaling:** Font size automatically adjusts based on number length to prevent clipping
+- **Precision Handling:** Improved floating-point accuracy with exponential notation for very large/small numbers
+- **Keyboard Support:** Enter digits and operators, use `Enter` to calculate, `Backspace` to delete, and `Escape` to clear. Keys `s`, `o`, `t`, `l`, `n`, `r`, `p`, and `y` run scientific functions.
+- **Visual Feedback:** Interactive neon glow effects on button presses and keyboard activation
+- **Accessibility:** Labeled controls, live display announcements, visible keyboard focus, and reduced-motion support
+- **Responsive Design:** Optimized for all screen sizes from mobile to desktop
+- **Error Handling:** Clear error states with visual indicators and recovery options
+- **Expression Display:** Shows the pending expression while entering a calculation
 
 ---
 
@@ -55,15 +34,17 @@ A sleek, retro-futuristic calculator built with vanilla HTML, CSS, and JavaScrip
 
 ```text
 Simple-calculator/
-├── index.html       # Calculator UI markup
-├── style.css        # Cyberpunk neon styles and animations
-├── script.js        # Calculator logic, DOM manipulation, and keyboard events
-└── README.md        # Project documentation
+├── index.html
+├── style.css
+├── script.js
+├── screenshots/
+│   └── calculator-preview.png
+└── LICENSE
 ```
 
 ---
 
-## 🚀 Local Setup & Installation
+## 🛠️ Local Setup & Installation
 
 Run this project locally without any dependencies or package managers.
 
@@ -79,21 +60,15 @@ git clone https://github.com/fazlerabbicodes/Simple-calculator.git
 cd Simple-calculator
 ```
 
-### 3. Open the Calculator
+### 3. Start a local web server
 
-You can run the calculator in either of these ways:
+The calculator uses a JavaScript module, so serve the folder over HTTP. From the project directory run:
 
-- **Browser:** Double-click `index.html` to open it in your default web browser.
-- **VS Code:** Open the project folder in Visual Studio Code and use the Live Server extension to launch the application.
+```bash
+python3 -m http.server 8000
+```
 
----
-
-## 🛠️ Built With
-
-- **HTML5:** Structures the calculator interface.
-- **CSS3:** Provides responsive layouts, neon glow effects, transitions, and animations.
-- **JavaScript (ES6+):** Handles arithmetic operations, calculator state, DOM manipulation, and keyboard events.
-- **Render:** Hosts the live application.
+Then open <http://localhost:8000> in your browser. A VS Code Live Server extension also works.
 
 ---
 
@@ -101,7 +76,7 @@ You can run the calculator in either of these ways:
 
 Try the deployed calculator here:
 
-**[Neon Cyberpunk Calculator](https://fazlerabbicodes-simple-calculator.onrender.com/)**
+**[Neon Cyberpunk Calculator Pro](https://fazlerabbicodes-simple-calculator.onrender.com/)**
 
 ---
 
@@ -111,12 +86,10 @@ Try the deployed calculator here:
 
 - **GitHub:** [@fazlerabbicodes](https://github.com/fazlerabbicodes)
 - **Repository:** [Simple-calculator](https://github.com/fazlerabbicodes/Simple-calculator)
-- **Live Project:** [Open Calculator](https://fazlerabbicodes-simple-calculator.onrender.com/)
+- **Live Project:** [Open Calculator Pro](https://fazlerabbicodes-simple-calculator.onrender.com/)
 
 ---
 
 ## 📄 License
 
-This project is intended to be distributed under the MIT License.
-
-If you include an MIT License in this repository, create a file named `LICENSE` in the project root and add the official MIT License text with the appropriate copyright holder and year.
+This project is distributed under the [MIT License](LICENSE).
